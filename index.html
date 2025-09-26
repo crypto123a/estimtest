@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Mistress E-Stim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'gray-900': '#100f13',
+              'gray-800': '#1a181d',
+              'gray-700': '#2a2730',
+              'gray-400': '#a0a0a0',
+              'pink-500': '#d946ef',
+              'cyan-500': '#22d3ee',
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #100f13; /* Set base background color */
+      }
+      #animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 0; /* Behind content */
+        background-image:
+            radial-gradient(ellipse 80% 50% at 50% 120%, rgba(217, 70, 239, 0.15), transparent 70%),
+            radial-gradient(ellipse 50% 80% at 10% 50%, rgba(34, 211, 238, 0.1), transparent 70%),
+            radial-gradient(ellipse 50% 80% at 90% 50%, rgba(34, 211, 238, 0.1), transparent 70%);
+        background-repeat: no-repeat;
+        opacity: 0;
+        transition: opacity 2s ease-in-out;
+      }
+
+      #animated-bg.visible {
+        opacity: 1;
+      }
+
+      #animated-bg.idle {
+          animation: pulse-idle 12s infinite ease-in-out;
+      }
+
+      #animated-bg.calibration {
+          animation: pulse-calibration 4s infinite ease-in-out;
+      }
+
+      #animated-bg.running {
+          animation: pulse-running 2.5s infinite ease-in-out;
+      }
+
+      #animated-bg.end {
+          animation: fade-out 8s forwards ease-in-out;
+      }
+
+      @keyframes pulse-idle {
+          0%, 100% { transform: scale(1); filter: brightness(0.8); }
+          50% { transform: scale(1.05); filter: brightness(1.1); }
+      }
+
+      @keyframes pulse-calibration {
+          0%, 100% { transform: scale(1); filter: brightness(1); }
+          50% { transform: scale(1.02); filter: brightness(1.2); }
+      }
+
+      @keyframes pulse-running {
+          0%, 100% { transform: scale(1.02); filter: brightness(1.0); }
+          50% { transform: scale(1.08); filter: brightness(1.3); }
+      }
+
+      @keyframes fade-out {
+          from { opacity: 1; }
+          to { opacity: 0; }
+      }
+
+      @keyframes fadeIn {
+          from { opacity: 0; transform: scale(0.98); }
+          to { opacity: 1; transform: scale(1); }
+      }
+      .animate-fade-in {
+          animation: fadeIn 0.8s ease-in-out forwards;
+      }
+      
+      @keyframes visualizer-pulse {
+        0%, 100% {
+            filter: brightness(0.9);
+            transform: scale(0.98);
+        }
+        50% {
+            filter: brightness(1.2);
+            transform: scale(1.02);
+        }
+      }
+
+      @keyframes visualizer-stroke {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(5rem); } /* 6rem container (h-24) - 1rem puck (h-4) */
+        100% { transform: translateY(0); }
+      }
+
+      /* Ensure root is on top of the background */
+      #root {
+        position: relative;
+        z-index: 1;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "node-fetch": "https://aistudiocdn.com/node-fetch@^3.3.2"
+  }
+}
+</script>
+</head>
+  <body class="text-gray-200">
+    <div id="animated-bg"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
